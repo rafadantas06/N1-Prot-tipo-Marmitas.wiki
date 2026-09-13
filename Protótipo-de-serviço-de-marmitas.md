@@ -1,0 +1,1 @@
+# Sequência de navegação do fluxo principal
