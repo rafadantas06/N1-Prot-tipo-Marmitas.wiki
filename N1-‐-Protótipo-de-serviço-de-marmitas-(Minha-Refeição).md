@@ -14,5 +14,6 @@ Integrantes do grupo:
 
 
 ## Vídeo explicativo - distribuição de responsabilidades
+Link do vídeo: 
 
 
