@@ -5,3 +5,6 @@
 <img width="1183" height="801" alt="Mar6b-8" src="https://github.com/user-attachments/assets/3bb8dacd-1f89-431a-9f4b-9682cf3aab80" />
 <img width="1190" height="812" alt="Mar 9-11" src="https://github.com/user-attachments/assets/26a24b07-5b71-4f6c-b83b-596991959fa3" />
 <img width="1193" height="828" alt="Mar 12-14" src="https://github.com/user-attachments/assets/23345277-af9f-4f68-bd8c-2917f0aa6355" />
+
+## Fluxo de navegação
+
