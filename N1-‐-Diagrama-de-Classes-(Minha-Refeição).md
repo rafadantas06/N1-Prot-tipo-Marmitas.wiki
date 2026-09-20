@@ -2,7 +2,7 @@
 
 ## 1 - Imagem do diagrama
 
-<img width="697" height="609" alt="image" src="https://github.com/user-attachments/assets/660ba34e-ab1f-4929-83ff-6bd9242e8391" />
+<img width="926" height="658" alt="image" src="https://github.com/user-attachments/assets/bcc39c36-f9a7-415e-b7ec-866bbee35d4f" />
 
 ### Passo a passo de como visualizar o diagrama:
 
@@ -113,5 +113,22 @@
 | nomeImpresso | String | Nome impresso no cartão |
 | validade | String | Data de validade do cartão |
 | numeroCartao | String | Número completo do cartão |
+
+## 4 - Especificação de Associaçôes
+
+| Associação | Classes envolvidas | Multiplicidade | Tipo | Descrição |
+|---|---|---|---|---|
+| Possui | Cliente → Assinatura | 1 — 0..1 | Associação | Um cliente pode ou não ter uma assinatura ativa no momento |
+| Refere-se a | Assinatura → Plano | 0..* — 1 | Associação | Cada assinatura aponta para exatamente um plano; um plano pode ser referenciado por várias assinaturas |
+| Define | Cliente → PreferenciaAlimentar | 1 — 0..* | Associação | Um cliente pode definir zero ou mais preferências alimentares |
+| Cadastra | Cliente → EnderecoEntrega | 1 — 0..* | Associação | Um cliente pode cadastrar vários endereços |
+| Realiza | Cliente → Pedido | 1 — 0..* | Associação | Um cliente pode realizar vários pedidos ao longo do tempo |
+| Entregue em | Pedido → EnderecoEntrega | 0..* — 1 | Associação | Um endereço cadastrado pode ser reaproveitado em várias entregas |
+| Contém | Pedido → ItemPedido | 1 — 1..* | Composição | Um pedido deve ter pelo menos um item, e os itens não existem sem o pedido |
+| Refere-se a | ItemPedido → ItemCardapio | 1 — 1 | Associação | Cada item do pedido refere-se a exatamente um item de cardápio |
+| Generalização | ItemCardapio ← PratoPrincipal / Acompanhamento / Sobremesa | — | Generalização | As três categorias são especializações de ItemCardapio |
+| É pago por | Pedido → Pagamento | 1 — 0..* | Associação | Um pedido pode ter zero pagamentos ou várias tentativas |
+| Usa | Pagamento → CartaoCredito | 1 — 1 | Associação | Cada pagamento utiliza exatamente um cartão |
+
 
 
