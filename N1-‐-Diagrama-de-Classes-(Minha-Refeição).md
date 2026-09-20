@@ -12,24 +12,16 @@
 
 ## 2 - Dicionário de Classes
 
-<html>
-<body>
-<!--StartFragment-->
-Classe | Descrição
--- | --
-Cliente | Pessoa que utiliza o app, identificada por telefone
-Assinatura | Vínculo ativo do cliente a um plano, com status e data da próxima entrega
-Plano | Oferta comercial de refeições semanais (item de catálogo)
-PreferenciaAlimentar | Restrição ou estilo alimentar do cliente
-Pedido | Solicitação de um ciclo de entrega, com protocolo e status próprios
-ItemPedido | Classe de associação entre Pedido e ItemCardapio, contendo a quantidade escolhida
-ItemCardapio | Superclasse de qualquer item que pode compor um pedido
-PratoPrincipal / Acompanhamento / Sobremesa | Especializações de ItemCardapio, conforme a categoria do item
-EnderecoEntrega | Endereço cadastrado pelo cliente e usado na entrega de um pedido
-Pagamento | Tentativa de cobrança referente a um pedido
-CartaoCredito | Cartão utilizado em um pagamento
-
-<br class="Apple-interchange-newline"><!--EndFragment-->
-</body>
-</html>
-
+| Classe | Descrição |
+|---|---|
+| **Cliente** | Pessoa que utiliza o app, identificada por telefone |
+| **Assinatura** | Vínculo ativo do cliente a um plano, com status e data da próxima entrega |
+| **Plano** | Oferta comercial de refeições semanais (item de catálogo) |
+| **PreferenciaAlimentar** | Restrição ou estilo alimentar do cliente |
+| **Pedido** | Solicitação de um ciclo de entrega, com protocolo e status próprios |
+| **ItemPedido** | Classe de associação entre Pedido e ItemCardapio, contendo a quantidade escolhida |
+| **ItemCardapio** | Superclasse de qualquer item que pode compor um pedido |
+| **PratoPrincipal / Acompanhamento / Sobremesa** | Especializações de ItemCardapio, conforme a categoria do item |
+| **EnderecoEntrega** | Endereço cadastrado pelo cliente e usado na entrega de um pedido |
+| **Pagamento** | Tentativa de cobrança referente a um pedido |
+| **CartaoCredito** | Cartão utilizado em um pagamento |
