@@ -1,3 +1,8 @@
+*Rafael Dantas de Moraes - 10736655*
+
+*João Pedro Pereira Monteiro - 10727509*
+
+
 # Diagrama de Classes de Domínio
 
 ## 1 - Imagem do diagrama
