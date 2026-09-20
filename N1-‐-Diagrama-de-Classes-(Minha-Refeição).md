@@ -4,5 +4,6 @@
 
 Passo a passo de como visualizar o diagrama:
 1 - Acessar o link https://drive.google.com/drive/u/1/folders/1FAF9yTkXGIWW1G5JSrWw8sU5u7XIVkRv
+
 2 - Clicar no documento diagramaDeClasse.drawio
 
