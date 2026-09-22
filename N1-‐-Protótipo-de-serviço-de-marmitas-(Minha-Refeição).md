@@ -101,6 +101,12 @@ O assinante visualiza e gerencia seus dados de perfil, plano ativo, preferência
 ## Vídeo explicativo - distribuição de responsabilidades
 Link do vídeo: https://youtu.be/RrC3xlqpdkw?si=ZW3tJCGxSn1v1hBE
 
+
+| Integrante | Responsabilidades |
+|---|---|
+| João Pedro | Design das telas 1 a 7: Boas-vindas, Login por SMS, Seleção do Plano, Preferências Alimentares, Seleção dos Pratos Principais, Acompanhamentos, Sobremesas e Resumo do Pedido/Endereço de Entrega. Vídeo explicativo e Wiki |
+| Rafael | Design das telas 8 a 14: Pagamento, Processamento, Confirmação da Assinatura, Pagamento Recusado, Acompanhamento da Entrega e Minha Conta. Vídeo explicativo e Wiki |
+
 ## Listas de classes candidatas identificadas
  - Cliente
  - Assinatura
