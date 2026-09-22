@@ -108,7 +108,7 @@ Link do vídeo: https://youtu.be/RrC3xlqpdkw?si=ZW3tJCGxSn1v1hBE
 | Rafael | Design das telas 8 a 14: Pagamento, Processamento, Confirmação da Assinatura, Pagamento Recusado, Acompanhamento da Entrega e Minha Conta. Vídeo explicativo e Wiki |
 
 ## Listas de classes candidatas identificadas
-| Classe Candidata | Responsabilidade |
+| Classe candidata | Responsabilidade |
 |---|---|
 | Cliente | Manter os dados de identificação do assinante e gerenciar seu perfil, preferências e endereços |
 | Assinatura | Controlar o vínculo do cliente com um plano, seu status (ativa/pausada) e a data da próxima entrega |
