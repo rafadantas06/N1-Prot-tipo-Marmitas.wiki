@@ -4,7 +4,55 @@ Integrantes do grupo:
 
 *João Pedro Pereira Monteiro - 10727509*
 
-# Sequência de navegação do fluxo principal
+## Sequência de navegação do fluxo principal
+**Sequência de Navegação**
+
+**Tela 1 — Boas-vindas / Onboarding**
+
+O sistema apresenta a proposta do serviço de assinatura de refeições. O assinante pode iniciar o cadastro ou, caso já possua conta, seguir direto para o login.
+
+**Tela 2 — Login por SMS**
+O assinante informa seu número de celular para receber o código de acesso e insere o código recebido para validação.
+
+Tela 3 — Seleção do Plano
+O sistema apresenta os planos disponíveis (5, 10 ou 15 refeições semanais, com respectivo preço) e o assinante seleciona o plano desejado.
+
+Tela 4 — Preferências Alimentares
+O assinante seleciona suas preferências alimentares (tradicional, vegetariana, vegana, sem lactose, low carb, sem glúten ou fitness) para personalizar as opções de cardápio.
+
+Tela 5 — Seleção dos Pratos Principais
+O sistema apresenta os pratos principais disponíveis, filtráveis por categoria, e o assinante seleciona os que deseja incluir, respeitando o limite do plano.
+
+Tela 6 — Seleção dos Acompanhamentos
+O sistema apresenta os acompanhamentos disponíveis e o assinante seleciona aqueles que deseja receber.
+
+Tela 6b — Seleção das Sobremesas
+O sistema apresenta as sobremesas disponíveis e o assinante seleciona as que deseja incluir no pedido.
+
+Tela 6c — Edição do Pedido
+O sistema apresenta a composição atual do pedido (pratos, acompanhamentos e sobremesas, com quantidades) e permite ajustar ou remover itens antes de prosseguir.
+
+Tela 7 — Resumo do Pedido e Endereço de Entrega
+O sistema apresenta a composição completa do pedido para conferência, e o assinante informa o endereço onde deseja receber as refeições.
+
+Tela 8 — Pagamento
+O sistema apresenta o valor total da assinatura e o assinante informa os dados do cartão de crédito para realizar o pagamento.
+
+Tela 9 — Processamento do Pagamento
+O sistema valida os dados do cartão junto à operadora de pagamento.
+
+Tela 10 — Confirmação da Assinatura
+Após a aprovação do pagamento, o sistema apresenta a confirmação do pedido, com protocolo, itens selecionados, plano contratado, endereço de entrega e previsão da primeira entrega.
+
+Tela 11 — Pagamento Recusado (fluxo alternativo)
+Caso o pagamento não seja aprovado, o sistema informa a recusa e permite que o assinante tente novamente ou troque a forma de pagamento, retornando à Tela 8.
+
+Tela 13 — Acompanhamento da Entrega
+O assinante acompanha o status do pedido (confirmado, em preparação, saiu para entrega, entregue) e visualiza a localização da entrega em um mapa.
+
+Tela 14 — Minha Conta
+O assinante visualiza e gerencia seus dados de perfil, plano ativo, preferências alimentares, endereços cadastrados e formas de pagamento, podendo também pausar a assinatura.
+
 ## Sequência de telas (Figma)
 <img width="1192" height="832" alt="marmita1-3" src="https://github.com/user-attachments/assets/5ca3f57c-4967-4b36-89ec-6f21d293c15a" />
 <img width="1194" height="828" alt="Mar4-6" src="https://github.com/user-attachments/assets/e5a625e0-af2b-4d8d-ba3f-77bc037e4413" />
@@ -16,4 +64,19 @@ Integrantes do grupo:
 ## Vídeo explicativo - distribuição de responsabilidades
 Link do vídeo: https://youtu.be/RrC3xlqpdkw?si=ZW3tJCGxSn1v1hBE
 
+## Listas de classes candidatas identificadas
+ - Cliente
+ - Assinatura
+ - Plano
+ - Preferência Alimentar
+ - Item de Cardápio 
+ - Prato Principal 
+ - Acompanhamento
+ - Sobremesa
+ - Pedido
+ - Item de Pedido
+ - Endereço de Entrega
+ - Pagamento
+ - Cartão de Crédito
+ - Protocolo
 
