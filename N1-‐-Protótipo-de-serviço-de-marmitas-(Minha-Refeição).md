@@ -108,24 +108,26 @@ Link do vídeo: https://youtu.be/RrC3xlqpdkw?si=ZW3tJCGxSn1v1hBE
 | Rafael | Design das telas 8 a 14: Pagamento, Processamento, Confirmação da Assinatura, Pagamento Recusado, Acompanhamento da Entrega e Minha Conta. Vídeo explicativo e Wiki |
 
 ## Listas de classes candidatas identificadas
- - Cliente
- - Assinatura
- - Plano
- - Preferência Alimentar
- - Item de Cardápio 
- - Prato Principal 
- - Acompanhamento
- - Sobremesa
- - Pedido
- - Item de Pedido
- - Endereço de Entrega
- - Pagamento
- - Cartão de Crédito
- - Protocolo
+| Classe Candidata | Responsabilidade |
+|---|---|
+| Cliente | Manter os dados de identificação do assinante e gerenciar seu perfil, preferências e endereços |
+| Assinatura | Controlar o vínculo do cliente com um plano, seu status (ativa/pausada) e a data da próxima entrega |
+| Plano | Definir a oferta de assinatura contratada (quantidade de refeições, preço e periodicidade) |
+| Preferência Alimentar | Registrar as restrições e estilos alimentares do cliente, usados para filtrar o cardápio |
+| Item de Cardápio | Representar um item disponível para compor um pedido (nome, descrição e categoria) |
+| Prato Principal | Especializar um item de cardápio da categoria de prato principal |
+| Acompanhamento | Especializar um item de cardápio da categoria de acompanhamento |
+| Sobremesa | Especializar um item de cardápio da categoria de sobremesa |
+| Pedido | Consolidar os itens escolhidos, o endereço e o pagamento de um ciclo de entrega |
+| Item de Pedido | Registrar a quantidade de um item de cardápio dentro de um pedido específico |
+| Endereço de Entrega | Armazenar o local onde o pedido deve ser entregue |
+| Pagamento | Processar e registrar o resultado de uma tentativa de cobrança do pedido |
+| Cartão de Crédito | Armazenar os dados do cartão usado para realizar um pagamento |
+| Protocolo | Identificar de forma única um pedido confirmado, para consulta e rastreamento |
 
 ## Lista de objetos identificados
 
-| Objeto | Instância de |
+| Objeto | Instância |
 |---|---|
 | Marina Silva | Cliente |
 | Plano de 5 refeições / 10 refeições / 15 refeições | Plano |
