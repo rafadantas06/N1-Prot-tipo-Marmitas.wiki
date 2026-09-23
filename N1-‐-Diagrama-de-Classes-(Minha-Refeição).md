@@ -7,7 +7,7 @@
 
 ## 1 - Imagem do diagrama
 
-<img width="926" height="658" alt="image" src="https://github.com/user-attachments/assets/bcc39c36-f9a7-415e-b7ec-866bbee35d4f" />
+<img width="846" height="660" alt="image" src="https://github.com/user-attachments/assets/416e2f6b-8de7-40f7-bb1d-209950fe1800" />
 
 ### Passo a passo de como visualizar o diagrama:
 
