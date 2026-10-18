@@ -4,6 +4,68 @@ Integrantes do grupo:
 
 *João Pedro Pereira Monteiro - 10727509*
 
+## Cenário 1
+### Diagrama de Classes de Projeto:
+
+```mermaid
+classDiagram
+    direction TB
+
+    class FronteiraTelas1e2 {
+        <<fronteira>>
+        Fronteira (Telas 1 e 2)
+    }
+
+    class ControladorAcesso {
+        <<controlador>>
+        -assinantes: Assinantes
+        -servicoSMS: ServicoSMS
+        +solicitarCodigo(numeroCelular: String) :: void
+        +validarCodigo(numeroCelular: String, codigo: String) :: boolean
+    }
+
+    class Assinantes {
+        <<collection>>
+        -lista: Assinante[]
+        +obterOuCriar(numeroCelular: String) :: Assinante
+        +buscarPorCelular(numeroCelular: String) :: Assinante
+    }
+
+    class ServicoSMS {
+        <<servico>>
+        +enviarSMS(numeroCelular: String, codigo: String) :: void
+    }
+
+    class Assinante {
+        +nome: String
+        +numeroCelular: String
+        +gerarCodigo() :: String
+        +validar(codigo: String) :: boolean
+    }
+
+    class CodigoConfirmacao {
+        +codigo: String
+        +dataHoraEnvio: DateTime
+        +dataHoraExpiracao: DateTime
+        +validado: boolean
+        +CodigoConfirmacao()
+        +validar(codigo: String) :: boolean
+    }
+
+    FronteiraTelas1e2 --> ControladorAcesso : chama
+    ControladorAcesso --> Assinantes : usa
+    ControladorAcesso --> ServicoSMS : usa
+    ControladorAcesso ..> Assinante : usa
+    Assinantes "1" o-- "0..*" Assinante : agrega
+    Assinante "1" --> "0..*" CodigoConfirmacao : recebe
+```
+
+### Diagrama de Sequência:
+
+
+<img width="1371" height="712" alt="image" src="https://github.com/user-attachments/assets/978f9405-6190-4b87-9ef6-0cfb6d37bb7f" />
+
+
 ## Cenário 2
 ### Diagrama de Classes de Projeto:
 
