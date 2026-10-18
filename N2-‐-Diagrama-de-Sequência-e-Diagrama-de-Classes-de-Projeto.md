@@ -4,6 +4,79 @@ Integrantes do grupo:
 
 *João Pedro Pereira Monteiro - 10727509*
 
+## Cenário 2
+### Diagrama de Classes de Projeto:
+
+```mermaid
+classDiagram
+    direction TB
+
+    class FronteiraTelas3e4 {
+        <<fronteira>>
+        Fronteira (Telas 3 e 4)
+    }
+
+    class ControladorContratacao {
+        <<controlador>>
+        -catalogo: Catalogo
+        -assinante: Assinante
+        -assinatura: Assinatura
+        +listarPlanos() :: Plano[]
+        +selecionarPlano(quantidadeDeRefeicoes: int) :: void
+        +informarPreferencias(nomes: String[]) :: void
+    }
+
+    class Assinante {
+        +nome: String
+        +numeroCelular: String
+        +criarAssinatura(plano: Plano) :: Assinatura
+        +definirPreferencias(preferencias: PreferenciaAlimentar[]) :: void
+    }
+
+    class PreferenciaAlimentar {
+        +nome: String
+    }
+
+    class Catalogo {
+        <<collection>>
+        -planos: Plano[]
+        -preferencias: PreferenciaAlimentar[]
+        +listarPlanos() :: Plano[]
+        +buscarPlano(quantidadeDeRefeicoes: int) :: Plano
+        +buscarPreferencias(nomes: String[]) :: PreferenciaAlimentar[]
+    }
+
+    class Assinatura {
+        +status: String
+        +proximaEntrega: Date
+        +Assinatura(plano: Plano)
+    }
+
+    class Plano {
+        +quantidadeDeRefeicoes: int
+        +preco: Double
+        +periodicidade: String
+    }
+
+    FronteiraTelas3e4 --> ControladorContratacao : chama
+    ControladorContratacao --> Assinante : usa
+    ControladorContratacao --> Catalogo : usa
+    ControladorContratacao ..> PreferenciaAlimentar : usa
+    ControladorContratacao ..> Plano : usa
+    Assinante "1" --> "0..*" Assinatura : contrata
+    Assinante ..> PreferenciaAlimentar : informa
+    Assinante ..> Assinatura : usa
+    Catalogo "1" o-- "0..*" PreferenciaAlimentar : agrega
+    Catalogo "1" o-- "0..*" Plano : agrega
+    Assinatura "0..*" --> "1" Plano : refere-se a
+```
+
+### Diagrama de Sequência:
+
+
+<img width="1246" height="745" alt="image" src="https://github.com/user-attachments/assets/7068ca32-7f77-4154-b98c-772d246e206e" />
+
+
 ## Cenário 3
 ### Diagrama de Classes de Projeto:
 
