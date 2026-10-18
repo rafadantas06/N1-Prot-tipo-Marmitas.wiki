@@ -9,6 +9,7 @@ Integrantes do grupo:
 # Diagrama de Classes de Projeto
 
 
+`
 classDiagram
 direction TB
 
@@ -93,3 +94,4 @@ Assinatura "1" --> "1..*" Pedido : gera
 
 Assinatura ..> DadosCartao : usa
 Pagamento ..> DadosCartao : usa
+`
