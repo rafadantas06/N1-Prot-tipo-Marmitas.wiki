@@ -6,7 +6,7 @@ Integrantes do grupo:
 
 
 ## Cenário 5
-### Diagrama de Classes de Projeto
+### Diagrama de Classes de Projeto:
 
 
 ```mermaid
@@ -96,6 +96,6 @@ Assinatura ..> DadosCartao : usa
 Pagamento ..> DadosCartao : usa
 ```
 
-### Diagrama de Sequência
+### Diagrama de Sequência:
 
 <img width="1740" height="803" alt="image" src="https://github.com/user-attachments/assets/d69a495a-32ad-4057-98bf-7da25c8e23cd" />
