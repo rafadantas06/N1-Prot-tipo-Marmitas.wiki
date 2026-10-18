@@ -95,3 +95,7 @@ Assinatura "1" --> "1..*" Pedido : gera
 Assinatura ..> DadosCartao : usa
 Pagamento ..> DadosCartao : usa
 ```
+
+### Diagrama de Sequência
+
+<img width="1740" height="803" alt="image" src="https://github.com/user-attachments/assets/d69a495a-32ad-4057-98bf-7da25c8e23cd" />
