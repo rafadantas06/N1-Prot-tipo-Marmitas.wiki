@@ -4,6 +4,95 @@ Integrantes do grupo:
 
 *João Pedro Pereira Monteiro - 10727509*
 
+## Cenário 3
+### Diagrama de Classes de Projeto:
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Fronteira {
+        <<fronteira>>
+    }
+
+    class ControladorContratacao {
+        <<controlador>>
+        -catalogo: Catalogo
+        -assinatura: Assinatura
+        +listarItens(tipo: String) :: ItemCardapio[]
+        +adicionarItem(nomeItem: String, quantidade: int) :: void
+    }
+
+    class Catalogo {
+        <<collection>>
+        -cardapios: Cardapio[]
+        +obterCardapioVigente() :: Cardapio
+    }
+
+    class Cardapio {
+        +dataInicio: Date
+        +dataFim: Date
+        +listarItens(tipo: String) :: ItemCardapio[]
+        +buscarItem(nomeItem: String) :: ItemCardapio
+    }
+
+    class Assinatura {
+        +status: String
+        +proximaEntrega: Date
+        +obterPedido() :: Pedido
+    }
+
+    class Pedido {
+        +protocolo: String
+        +dataCriacao: DateTime
+        +status: String
+        +adicionarItem(item: ItemCardapio, quantidade: int) :: void
+    }
+
+    class ItemPedido {
+        +quantidade: int
+        +ItemPedido(item: ItemCardapio, quantidade: int)
+    }
+
+    class ItemCardapio {
+        <<abstract>>
+        +nome: String
+        +descricao: String
+    }
+
+    class PratoPrincipal {
+    }
+
+    class Acompanhamento {
+    }
+
+    class Sobremesa {
+    }
+
+    Fronteira --> ControladorContratacao : chama
+    ControladorContratacao --> Catalogo : usa
+    ControladorContratacao --> Assinatura : usa
+    ControladorContratacao ..> Cardapio : usa
+    ControladorContratacao ..> Pedido : usa
+    ControladorContratacao ..> ItemCardapio : usa
+
+    Catalogo "1" o-- "0..*" Cardapio : agrega
+    Cardapio "0..*" -- "1..*" ItemCardapio : reúne
+    Assinatura "1" --> "1..*" Pedido : gera
+    Pedido "1" *-- "1..*" ItemPedido : contém
+    ItemPedido "0..*" --> "1" ItemCardapio : refere-se a
+
+    ItemCardapio <|-- PratoPrincipal
+    ItemCardapio <|-- Acompanhamento
+    ItemCardapio <|-- Sobremesa
+```
+
+### Diagrama de Sequência:
+
+
+<img width="1399" height="658" alt="image" src="https://github.com/user-attachments/assets/26622c74-60f2-4d11-8e06-2a5793b2f9fd" />
+
+
 ## Cenário 4
 ### Diagrama de Classes de Projeto:
 
