@@ -9,7 +9,7 @@ Integrantes do grupo:
 # Diagrama de Classes de Projeto
 
 
-`
+```mermaid
 classDiagram
 direction TB
 
@@ -94,4 +94,4 @@ Assinatura "1" --> "1..*" Pedido : gera
 
 Assinatura ..> DadosCartao : usa
 Pagamento ..> DadosCartao : usa
-`
+```
