@@ -3,3 +3,93 @@ Integrantes do grupo:
 *Rafael Dantas de Moraes - 10736655*
 
 *João Pedro Pereira Monteiro - 10727509*
+
+
+## Cenário 5
+# Diagrama de Classes de Projeto
+
+
+classDiagram
+direction TB
+
+class FronteiraCheckout {
+    <<fronteira>>
+}
+
+class ControladorContratacao {
+    <<controlador>>
+    -assinatura: Assinatura
+    -processador: ProcessadorPagamento
+    +efetuarPagamento(dadosCartao: DadosCartao): void
+}
+
+class ProcessadorPagamento {
+    <<processador>>
+    -operadora: OperadoraCartaoCredito
+    +processar(assinatura: Assinatura, dadosCartao: DadosCartao): Pagamento
+}
+
+class OperadoraCartaoCredito {
+    +nome: String
+    +autorizar(dadosCartao: DadosCartao, pagamento: Pagamento): RespostaAutorizacao
+}
+
+class RespostaAutorizacao {
+    <<dto>>
+    +aprovada: boolean
+    +codigo: String
+    +dataHora: DateTime
+}
+
+class Assinatura {
+    +status: String
+    +proximaEntrega: Date
+    +registrarPagamento(dadosCartao: DadosCartao): Pagamento
+    -calcularValorTotal(): Double
+    +confirmarContratacao(): String
+}
+
+class Pagamento {
+    +valor: Double
+    +status: String
+    +dataPagamento: DateTime
+    +codigoAutorizacao: String
+    +dataHoraAutorizacao: DateTime
+    +Pagamento(valor: Double, dadosCartao: DadosCartao)
+    +aprovar(codigo: String, dataHora: DateTime): void
+    +recusar(): void
+}
+
+class Pedido {
+    +protocolo: String
+    +dataCriacao: DateTime
+    +status: String
+    +confirmar(): String
+}
+
+class DadosCartao {
+    <<dto>>
+    +numeroCartao: String
+    +nomeImpresso: String
+    +validade: String
+    +cvv: String
+}
+
+FronteiraCheckout --> ControladorContratacao : chama
+ControladorContratacao --> ProcessadorPagamento : usa
+ControladorContratacao --> Assinatura : usa
+ProcessadorPagamento --> OperadoraCartaoCredito : consulta
+
+OperadoraCartaoCredito "1" --> "0..*" Pagamento : autoriza
+OperadoraCartaoCredito ..> RespostaAutorizacao : retorna
+
+ProcessadorPagamento ..> Assinatura : usa
+ProcessadorPagamento ..> Pagamento : usa
+ProcessadorPagamento ..> DadosCartao : usa
+
+ControladorContratacao ..> DadosCartao : usa
+Assinatura "1" --> "0..*" Pagamento : é paga por
+Assinatura "1" --> "1..*" Pedido : gera
+
+Assinatura ..> DadosCartao : usa
+Pagamento ..> DadosCartao : usa
