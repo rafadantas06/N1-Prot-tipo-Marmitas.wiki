@@ -4,6 +4,89 @@ Integrantes do grupo:
 
 *João Pedro Pereira Monteiro - 10727509*
 
+## Cenário 4
+### Diagrama de Classes de Projeto:
+
+
+```mermaid
+
+classDiagram
+direction TB
+
+class FronteiraTela7 {
+    <<fronteira>>
+}
+
+class ControladorContratacao {
+    <<controlador>>
+    -assinante: Assinante
+    -assinatura: Assinatura
+    +consultarResumo(): ItemPedido[]
+    +informarEnderecoEntrega(dadosEndereco: DadosEndereco): void
+}
+
+class Assinante {
+    +nome: String
+    +numeroCelular: String
+    +cadastrarEndereco(dadosEndereco: DadosEndereco): EnderecoEntrega
+}
+
+class Assinatura {
+    +status: String
+    +proximaEntrega: Date
+    +obterPedido(): Pedido
+    +definirEnderecoDoPedido(endereco: EnderecoEntrega): void
+}
+
+class Pedido {
+    +protocolo: String
+    +dataCriacao: DateTime
+    +status: String
+    +listarItens(): ItemPedido[]
+    +definirEndereco(endereco: EnderecoEntrega): void
+}
+
+class ItemPedido {
+    +quantidade: int
+}
+
+class EnderecoEntrega {
+    +cep: String
+    +rua: String
+    +numero: String
+    +complemento: String
+    +bairro: String
+    +cidade: String
+    +EnderecoEntrega(dados: DadosEndereco)
+}
+
+class DadosEndereco {
+    <<dto>>
+    +cep: String
+    +rua: String
+    +numero: String
+    +complemento: String
+    +bairro: String
+    +cidade: String
+}
+
+FronteiraTela7 --> ControladorContratacao : chama
+
+ControladorContratacao --> Assinatura : usa
+ControladorContratacao ..> Assinante : usa
+ControladorContratacao ..> Pedido : usa
+ControladorContratacao ..> EnderecoEntrega : usa
+ControladorContratacao ..> DadosEndereco : usa
+
+Assinante "1" --> "0..*" Assinatura : contrata
+Assinante "1" --> "0..*" EnderecoEntrega : cadastra
+
+Assinatura "1" --> "1..*" Pedido : gera
+Pedido "1" *--> "1..*" ItemPedido : contém
+Pedido "0..*" --> "1" EnderecoEntrega : é entregue em
+
+EnderecoEntrega ..> DadosEndereco : usa
+```
 
 ## Cenário 5
 ### Diagrama de Classes de Projeto:
