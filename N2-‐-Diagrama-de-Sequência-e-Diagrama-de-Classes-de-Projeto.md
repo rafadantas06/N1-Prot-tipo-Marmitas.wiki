@@ -88,6 +88,11 @@ Pedido "0..*" --> "1" EnderecoEntrega : é entregue em
 EnderecoEntrega ..> DadosEndereco : usa
 ```
 
+### Diagrama de Sequência:
+
+<img width="1581" height="628" alt="image" src="https://github.com/user-attachments/assets/18477983-2ce6-48aa-b87f-c4b13bf9595e" />
+
+
 ## Cenário 5
 ### Diagrama de Classes de Projeto:
 
@@ -178,6 +183,7 @@ Assinatura "1" --> "1..*" Pedido : gera
 Assinatura ..> DadosCartao : usa
 Pagamento ..> DadosCartao : usa
 ```
+
 
 ### Diagrama de Sequência:
 
