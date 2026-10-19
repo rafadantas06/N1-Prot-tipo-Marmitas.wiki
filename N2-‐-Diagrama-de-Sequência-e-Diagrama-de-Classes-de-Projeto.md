@@ -83,16 +83,16 @@ classDiagram
         -catalogo: Catalogo
         -assinante: Assinante
         -assinatura: Assinatura
-        +listarPlanos() :: Plano[]
-        +selecionarPlano(quantidadeDeRefeicoes: int) :: void
-        +informarPreferencias(nomes: String[]) :: void
+        +listarPlanos() Plano[]
+        +selecionarPlano(quantidadeDeRefeicoes: int) void
+        +informarPreferencias(nomes: String[]) void
     }
 
     class Assinante {
         +nome: String
         +numeroCelular: String
-        +criarAssinatura(plano: Plano) :: Assinatura
-        +definirPreferencias(preferencias: PreferenciaAlimentar[]) :: void
+        +criarAssinatura(plano: Plano) Assinatura
+        +definirPreferencias(preferencias: PreferenciaAlimentar[]) void
     }
 
     class PreferenciaAlimentar {
@@ -103,9 +103,9 @@ classDiagram
         <<collection>>
         -planos: Plano[]
         -preferencias: PreferenciaAlimentar[]
-        +listarPlanos() :: Plano[]
-        +buscarPlano(quantidadeDeRefeicoes: int) :: Plano
-        +buscarPreferencias(nomes: String[]) :: PreferenciaAlimentar[]
+        +listarPlanos() Plano[]
+        +buscarPlano(quantidadeDeRefeicoes: int) Plano
+        +buscarPreferencias(nomes: String[]) PreferenciaAlimentar[]
     }
 
     class Assinatura {
@@ -154,34 +154,34 @@ classDiagram
         <<controlador>>
         -catalogo: Catalogo
         -assinatura: Assinatura
-        +listarItens(tipo: String) :: ItemCardapio[]
-        +adicionarItem(nomeItem: String, quantidade: int) :: void
+        +listarItens(tipo: String) ItemCardapio[]
+        +adicionarItem(nomeItem: String, quantidade: int) void
     }
 
     class Catalogo {
         <<collection>>
         -cardapios: Cardapio[]
-        +obterCardapioVigente() :: Cardapio
+        +obterCardapioVigente() Cardapio
     }
 
     class Cardapio {
         +dataInicio: Date
         +dataFim: Date
-        +listarItens(tipo: String) :: ItemCardapio[]
-        +buscarItem(nomeItem: String) :: ItemCardapio
+        +listarItens(tipo: String) ItemCardapio[]
+        +buscarItem(nomeItem: String) ItemCardapio
     }
 
     class Assinatura {
         +status: String
         +proximaEntrega: Date
-        +obterPedido() :: Pedido
+        +obterPedido() Pedido
     }
 
     class Pedido {
         +protocolo: String
         +dataCriacao: DateTime
         +status: String
-        +adicionarItem(item: ItemCardapio, quantidade: int) :: void
+        +adicionarItem(item: ItemCardapio, quantidade: int) void
     }
 
     class ItemPedido {
