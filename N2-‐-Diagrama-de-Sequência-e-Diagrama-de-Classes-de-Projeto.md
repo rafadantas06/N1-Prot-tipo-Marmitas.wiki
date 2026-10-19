@@ -20,27 +20,27 @@ classDiagram
         <<controlador>>
         -assinantes: Assinantes
         -servicoSMS: ServicoSMS
-        +solicitarCodigo(numeroCelular: String) :: void
-        +validarCodigo(numeroCelular: String, codigo: String) :: boolean
+        +solicitarCodigo(numeroCelular: String) void
+        +validarCodigo(numeroCelular: String, codigo: String) boolean
     }
 
     class Assinantes {
         <<collection>>
         -lista: Assinante[]
-        +obterOuCriar(numeroCelular: String) :: Assinante
-        +buscarPorCelular(numeroCelular: String) :: Assinante
+        +obterOuCriar(numeroCelular: String) Assinante
+        +buscarPorCelular(numeroCelular: String) Assinante
     }
 
     class ServicoSMS {
         <<servico>>
-        +enviarSMS(numeroCelular: String, codigo: String) :: void
+        +enviarSMS(numeroCelular: String, codigo: String) void
     }
 
     class Assinante {
         +nome: String
         +numeroCelular: String
-        +gerarCodigo() :: String
-        +validar(codigo: String) :: boolean
+        +gerarCodigo() String
+        +validar(codigo: String) boolean
     }
 
     class CodigoConfirmacao {
@@ -49,7 +49,7 @@ classDiagram
         +dataHoraExpiracao: DateTime
         +validado: boolean
         +CodigoConfirmacao()
-        +validar(codigo: String) :: boolean
+        +validar(codigo: String) boolean
     }
 
     FronteiraTelas1e2 --> ControladorAcesso : chama
