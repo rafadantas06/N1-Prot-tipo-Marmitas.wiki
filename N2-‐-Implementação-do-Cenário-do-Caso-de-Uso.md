@@ -6,7 +6,11 @@ Integrantes do grupo:
 ---
 **Código-fonte:** https://github.com/rafadantas06/N1-Prot-tipo-Marmitas/tree/main/ProjetoFinal/MarmitasJava
 
-**Como executar:**
+**Como executar:** 
+| Sistema | Programa interativo | Teste automatizado |
+| :--- | :--- | :--- |
+| Linux / macOS | `cd ProjetoFinal/MarmitasJava`, `chmod +x compilar_e_executar.sh executar_teste.sh`, `./compilar_e_executar.sh` | `./executar_teste.sh` |
+| Windows | `cd ProjetoFinal\MarmitasJava`, `compilar_e_executar.bat` | `executar_teste.bat` |
 
 ## 1. Vídeo de Apresentação e Demonstração
 
