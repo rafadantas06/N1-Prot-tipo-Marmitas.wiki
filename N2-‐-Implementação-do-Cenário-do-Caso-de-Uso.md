@@ -166,3 +166,15 @@ As tabelas abaixo seguem rigorosamente a ordem cronológica das mensagens no dia
 | `Processador ->> OperadoraCartaoCredito: autorizar(...)` | `OperadoraCartaoCredito.autorizar(...)` (valida Luhn, CVV e recusa `0002`) |
 | `alt [Pagamento aprovado] Assinatura: confirmarAssinatura() -> Pedido: confirmar()` | Gera protocolo, cria `new Entrega(previsao)` e ativa a `Assinatura` |
 | `alt [Pagamento recusado] Pagamento: recusar()` | `Pagamento.recusar()` e exibe Tela 11 |
+
+---
+
+## 6. Persistência de Dados (`dados/*.csv`)
+
+O sistema lê e grava os dados de forma automatizada e transparente em arquivos CSV separados por ponto e vírgula (`;`) na pasta `dados/` (criada automaticamente na primeira execução):
+
+* **`dados/planos.csv`** — Planos de assinatura disponíveis no catálogo.
+* **`dados/preferencias.csv`** — Opções de preferências e restrições alimentares.
+* **`dados/cardapio.csv`** — Itens vigentes do cardápio (pratos, acompanhamentos e sobremesas).
+* **`dados/assinantes.csv`** — Celulares cadastrados, nomes, preferências e endereços de entrega.
+* **`dados/assinaturas.csv`** — Histórico de planos contratados, itens dos pedidos, protocolos e status de pagamento.
