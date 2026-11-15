@@ -65,3 +65,104 @@ flowchart LR
     ProcessadorPagamento --> Entidades
     ProcessadorPagamento --> Operadora
     Operadora -.-> DTO
+```
+
+| Pacote | Estereótipo | Classes |
+| :--- | :--- | :--- |
+| `fronteira` | `«fronteira»` | `Fronteira` (cada método público = 1 estímulo do ator), `Main` (injeção de dependências e inicialização) |
+| `controle` | `«controlador»` / `«processador»` | `ControladorContratacao`, `ProcessadorPagamento` |
+| `colecoes` | `«collection»` | `Assinantes`, `Catalogo` (monta planos, preferências e cardápio vigente via `Catalogo.padrao()`) |
+| `servicos` | `«serviço»` | `ServicoSMS` (simula o envio do código OTP de 6 dígitos no console) |
+| `dominio` | `«entidade»` / `«dto»` / Exceção | `Assinante`, `CodigoConfirmacao`, `Plano`, `PreferenciaAlimentar`, `Cardapio`, `ItemCardapio` (abstrata) com `PratoPrincipal`, `Acompanhamento` e `Sobremesa`, `Assinatura`, `Pedido`, `ItemPedido`, `EnderecoEntrega`, `Entrega`, `CartaoCredito`, `Pagamento`, `OperadoraCartaoCredito`, `RespostaAutorizacao` (`«dto»`), `LimitePlanoExcedidoException` |
+| `teste` | Suíte de verificação | `TesteCenarioPrincipal` (execução sem dependências externas) |
+
+---
+
+## 4. Mapeamento UML → Java
+
+| Elemento da UML | Como aparece no Java | Exemplo no código |
+| :--- | :--- | :--- |
+| **Classe com estereótipo** | Classe organizada no pacote correspondente ao estereótipo | `controle.ControladorContratacao`, `colecoes.Catalogo` |
+| **Atributo privado** (`-numeroCelular: String`) | Campo `private final` ou `private` com *getter* quando necessário | `Assinante.numeroCelular`, `Plano.preco` |
+| **Constantes de estado / domínio** | `public static final` (`String` ou `long`) | `Assinatura.STATUS_ATIVA`, `ItemCardapio.TIPO_PRATO_PRINCIPAL` |
+| **`«create»` no diagrama de sequência** | Instanciação `new` dentro da classe criadora (Padrão GRASP **Criador**) | `Assinante.contratarPlano()` faz `new Assinatura(plano)` |
+| **Tipos do diagrama** (`Double`, `Date`, `DateTime`, `T[]`) | `double`, `LocalDate`, `LocalDateTime`, `List<T>` | `Assinatura.proximaEntrega` (`LocalDate`), `Pedido.itens` (`List<ItemPedido>`) |
+| **Associação navegável** (`A --> B`) | Campo do tipo `B` (ou `List<B>` para `0..*`) dentro de `A` | `Assinatura` possui `plano`, `pedidos` e `pagamentos` |
+| **Composição** (`*--`) | Objetos criados e gerenciados exclusivamente pelo todo (`Pedido`) | `Pedido.adicionarItem()` cria e encapsula `ItemPedido` |
+| **Generalização** (`ItemCardapio <\|-- PratoPrincipal`) | `public abstract class` + `extends` com método polimórfico `getTipo()` | `ItemCardapio` especializada em `PratoPrincipal`, `Acompanhamento`, `Sobremesa` |
+| **Fragmento `alt` / `opt`** | Estruturas condicionais `if / else` ou blocos `try / catch` | `Assinatura.validarLimite()` lança `LimitePlanoExcedidoException` |
+
+---
+
+## 5. Rastreabilidade: diagrama de sequência → código
+
+As tabelas abaixo seguem rigorosamente a ordem cronológica das mensagens no diagrama `sequencia_unica`.
+
+### Etapa 1 — Identificar o Assinante (Telas 1 e 2)
+
+| Mensagem no diagrama | Código Java |
+| :--- | :--- |
+| `Assinante ->> Fronteira: Solicitar código de acesso` | `Fronteira.solicitarCodigoDeAcesso()` |
+| `Fronteira ->> ControladorContratacao: solicitarCodigoAcesso(numeroCelular)` | `ControladorContratacao.solicitarCodigoAcesso(String)` |
+| `Controlador ->> Assinantes: obterOuCadastrar(numeroCelular)` | `Assinantes.obterOuCadastrar(String)` (normaliza DDD/DDI e cria `Assinante` se novo) |
+| `Controlador ->> Assinante: gerarCodigoAcesso() -> «create» CodigoConfirmacao` | `Assinante.gerarCodigoAcesso()` instancia `new CodigoConfirmacao()` (6 dígitos, validade 5 min) |
+| `Controlador ->> ServicoSMS: enviarSMS(numeroCelular, codigo)` | `ServicoSMS.enviarSMS(String, String)` |
+| `Assinante ->> Fronteira: Validar código de acesso` | `Fronteira.validarCodigoDeAcesso()` |
+| `Fronteira ->> Controlador: validarCodigoAcesso(numeroCelular, codigo)` | `ControladorContratacao.validarCodigoAcesso(String, String)` |
+| `Controlador ->> Assinantes: buscarPorCelular(numeroCelular)` | `Assinantes.buscarPorCelular(String)` |
+| `Controlador ->> Assinante: validarCodigo(codigo) -> Cod: validar(codigo)` | `Assinante.validarCodigo(String)` → `CodigoConfirmacao.validar(String)` |
+
+### Etapa 2 — Escolher o Plano e Definir Preferências (Telas 3 e 4)
+
+| Mensagem no diagrama | Código Java |
+| :--- | :--- |
+| `Assinante ->> Fronteira: Consultar planos disponíveis` | `Fronteira.consultarPlanosDisponiveis()` |
+| `Fronteira ->> Controlador: consultarPlanosDisponiveis() -> Catalogo: listarPlanos()` | `ControladorContratacao.consultarPlanosDisponiveis()` → `Catalogo.listarPlanos()` |
+| `Assinante ->> Fronteira: Escolher plano` | `Fronteira.escolherPlano()` |
+| `Fronteira ->> Controlador: escolherPlano(quantidadeDeRefeicoes)` | `ControladorContratacao.escolherPlano(int)` |
+| `Controlador ->> Catalogo: buscarPlano(quantidadeDeRefeicoes)` | `Catalogo.buscarPlano(int)` (5, 10 ou 15 refeições) |
+| `Controlador ->> Assinante: contratarPlano(plano) -> «create» Assinatura(plano)` | `Assinante.contratarPlano(Plano)` cria `new Assinatura(plano)` (`Em contratação`) |
+| `Assinante ->> Fronteira: Definir preferências alimentares` | `Fronteira.definirPreferenciasAlimentares()` |
+| `Fronteira ->> Controlador: definirPreferenciasAlimentares(nomes)` | `ControladorContratacao.definirPreferenciasAlimentares(List<String>)` |
+
+### Etapa 3 — Montar e Ajustar o Pedido (Telas 5, 6, 6b e 6c)
+
+| Mensagem no diagrama | Código Java |
+| :--- | :--- |
+| `Assinante ->> Fronteira: Consultar cardápio por tipo de item` | `Fronteira.consultarCardapioPorTipoDeItem(String)` |
+| `Fronteira ->> Controlador: consultarCardapio(tipoItem)` | `ControladorContratacao.consultarCardapio(String)` |
+| `Controlador ->> Catalogo: obterCardapioVigente() -> Cardapio: listarItens(tipoItem)` | `Catalogo.obterCardapioVigente()` → `Cardapio.listarItens(String)` |
+| `Assinante ->> Fronteira: Selecionar item do cardápio` | `Fronteira.selecionarItemDoCardapio()` |
+| `Fronteira ->> Controlador: selecionarItem(nomeItem, quantidade)` | `ControladorContratacao.selecionarItem(String, int)` |
+| `Controlador ->> Cardapio: buscarItem(nomeItem)` | `Cardapio.buscarItem(String)` |
+| `Controlador ->> Assinatura: adicionarItemAoPedido(item, quantidade)` | `Assinatura.adicionarItemAoPedido(ItemCardapio, int)` |
+| `opt [Primeiro item selecionado] «create» Pedido` | `Assinatura.obterOuCriarPedido()` instancia `new Pedido()` |
+| `alt [Dentro do limite] Pedido: adicionarItem -> «create» ItemPedido` | `Pedido.adicionarItem(ItemCardapio, int)` cria `new ItemPedido(item, quantidade)` |
+| `alt [Limite do plano excedido]` | `Assinatura.validarLimite()` lança `LimitePlanoExcedidoException` |
+| `opt [Ajustar pedido] alt [Remover / Alterar quantidade]` | `Fronteira.removerItemDoPedido()` / `alterarQuantidadeDeItem()` |
+
+### Etapa 4 — Conferir Resumo e Cadastrar Endereço de Entrega (Tela 7)
+
+| Mensagem no diagrama | Código Java |
+| :--- | :--- |
+| `Assinante ->> Fronteira: Conferir resumo do pedido` | `Fronteira.conferirResumoDoPedido()` |
+| `Fronteira ->> Controlador: conferirResumoPedido() -> Assinatura: obterPedido()` | `ControladorContratacao.conferirResumoPedido()` → `Assinatura.obterPedido()` |
+| `Controlador ->> Pedido: descreverItens() -> loop ItemPedido: descrever()` | `Pedido.descreverItens()` chama `ItemPedido.descrever()` |
+| `Assinante ->> Fronteira: Cadastrar endereço de entrega` | `Fronteira.cadastrarEnderecoDeEntrega()` |
+| `Fronteira ->> Controlador: cadastrarEnderecoEntrega(...)` | `ControladorContratacao.cadastrarEnderecoEntrega(...)` |
+| `Controlador ->> Assinante: cadastrarEndereco(...) -> «create» EnderecoEntrega` | `Assinante.cadastrarEndereco(...)` instancia `new EnderecoEntrega(...)` |
+
+### Etapa 5 — Pagar e Confirmar a Assinatura (Telas 8 a 11)
+
+| Mensagem no diagrama | Código Java |
+| :--- | :--- |
+| `Assinante ->> Fronteira: Consultar valor da assinatura` | `Fronteira.consultarValorDaAssinatura()` |
+| `Fronteira ->> Controlador: consultarValorAssinatura() -> Assinatura: calcularValorTotal()` | `ControladorContratacao.consultarValorAssinatura()` → `Plano.getPreco()` |
+| `Assinante ->> Fronteira: Efetuar pagamento da assinatura` | `Fronteira.efetuarPagamentoDaAssinatura()` |
+| `Fronteira ->> Controlador: efetuarPagamento(numeroCartao, nomeImpresso, validade, cvv)` | `ControladorContratacao.efetuarPagamento(...)` |
+| `Controlador ->> ProcessadorPagamento: processarPagamento(assinatura, ...)` | `ProcessadorPagamento.processarPagamento(...)` |
+| `Processador ->> CartaoCredito: «create»(numeroCartao, nomeImpresso, validade)` | `new CartaoCredito(...)` |
+| `Processador ->> Assinatura: registrarPagamento(valor, cartao) -> «create» Pagamento` | `Assinatura.registrarPagamento(double, CartaoCredito)` |
+| `Processador ->> OperadoraCartaoCredito: autorizar(...)` | `OperadoraCartaoCredito.autorizar(...)` (valida Luhn, CVV e recusa `0002`) |
+| `alt [Pagamento aprovado] Assinatura: confirmarAssinatura() -> Pedido: confirmar()` | Gera protocolo, cria `new Entrega(previsao)` e ativa a `Assinatura` |
+| `alt [Pagamento recusado] Pagamento: recusar()` | `Pagamento.recusar()` e exibe Tela 11 |
