@@ -229,6 +229,8 @@ classDiagram
     OperadoraCartaoCredito "1" --> "0..*" RespostaAutorizacao : retoma``
     
     Pagamento "1" --> "1" OperadoraCartaoCredito : autoriza
-    Pagamento "1" --> "0..*" CartaoCredito : é realizado com``
+    Pagamento "1" --> "0..*" CartaoCredito : é realizado com
+
+
 
 
