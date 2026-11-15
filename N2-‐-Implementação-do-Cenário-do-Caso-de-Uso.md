@@ -16,7 +16,7 @@ Link do vídeo:
 
 ## 2. Introdução
 
-Nesta entrega o modelo dinâmico (o **Diagrama de Sequência** do caso de uso *Contratar Assinatura de Refeições*) foi traduzido para **Java (JDK 17+)**. A implementação segue rigorosamente o **Diagrama de Classes de Projeto**: as mesmas classes, os mesmos estereótipos, os mesmos métodos (nome, parâmetros e retorno) e os mesmos relacionamentos. O sistema roda no console, percorrendo as **Telas 1 a 11** do protótipo, operando em memória e simulando integrações externas de SMS e operadora de cartão de crédito.
+Nesta entrega o modelo dinâmico foi traduzido para **Java (JDK 17+)**. A implementação segue rigorosamente o **Diagrama de Classes de Projeto**: as mesmas classes, os mesmos estereótipos, os mesmos métodos (nome, parâmetros e retorno) e os mesmos relacionamentos. O sistema roda no console, percorrendo as telas do protótipo, operando em memória e simulando integrações externas de SMS e operadora de cartão de crédito.
 
 | Requisito da entrega | Como foi atendido |
 | :--- | :--- |
