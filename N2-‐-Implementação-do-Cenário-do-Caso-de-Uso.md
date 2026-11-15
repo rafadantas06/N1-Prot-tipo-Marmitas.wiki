@@ -4,7 +4,7 @@ Integrantes do grupo:
 * João Pedro Pereira Monteiro - 10727509
 
 ---
-**Código-fonte:**https://github.com/rafadantas06/N1-Prot-tipo-Marmitas/tree/main/ProjetoFinal/MarmitasJava
+**Código-fonte:** https://github.com/rafadantas06/N1-Prot-tipo-Marmitas/tree/main/ProjetoFinal/MarmitasJava
 
 **Como executar:**
 
