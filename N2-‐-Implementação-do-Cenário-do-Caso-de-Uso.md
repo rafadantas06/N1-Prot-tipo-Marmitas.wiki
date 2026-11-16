@@ -6,7 +6,10 @@ Integrantes do grupo:
 ---
 ### Distribuição de Responsabilidades:
 
-Rafael - Implementação JAVA, testes, wiki, vídeo explicativo Diagrama de Classes de Projeto e código, fluxo de navegação (caminho normal).
+**Rafael** - Implementação JAVA, testes, wiki, vídeo explicativo Diagrama de Classes de Projeto e código - fluxo de navegação (caminho normal).
+
+**João** - Implementação JAVA, testes, wiki, vídeo explicativo Diagrama de Sequência e código - fluxo de navegação (caminho alternativo).
+
 
 **Código-fonte:** https://github.com/rafadantas06/N1-Prot-tipo-Marmitas/tree/main/ProjetoFinal/MarmitasJava
 
