@@ -4,6 +4,10 @@ Integrantes do grupo:
 * João Pedro Pereira Monteiro - 10727509
 
 ---
+### Distribuição de Responsabilidades:
+
+Rafael - Implementação JAVA, testes, wiki, vídeo explicativo Diagrama de Classes de Projeto e código, fluxo de navegação (caminho normal).
+
 **Código-fonte:** https://github.com/rafadantas06/N1-Prot-tipo-Marmitas/tree/main/ProjetoFinal/MarmitasJava
 
 **Como executar:** https://github.com/rafadantas06/N1-Prot-tipo-Marmitas/blob/main/README.md
